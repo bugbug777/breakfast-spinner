@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>早餐轉盤</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="wheel-section" aria-labelledby="app-title">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Breakfast Picker</p>
+            <h1 id="app-title">早餐轉盤</h1>
+          </div>
+          <div class="top-actions">
+            <label class="interface-control">
+              介面
+              <select id="interfaceSelect" name="interfaceSelect">
+                <option value="wheel">轉盤編號</option>
+                <option value="cards">隨機卡片</option>
+              </select>
+            </label>
+            <label class="interface-control">
+              菜單系列
+              <select id="categorySelect" name="categorySelect"></select>
+            </label>
+            <button class="ghost-button" id="resetButton" type="button">重設菜單</button>
+          </div>
+        </div>
+
+        <div class="picker-stage">
+          <div class="wheel-wrap" id="wheelInterface">
+            <div class="pointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" width="720" height="720" aria-label="早餐選擇轉盤"></canvas>
+            <div class="wheel-center">
+              <button id="spinButton" type="button">開始轉</button>
+            </div>
+          </div>
+
+          <div class="card-picker hidden" id="cardInterface" aria-label="隨機卡片抽選介面">
+            <div class="card-window" id="cardWindow" role="button" tabindex="0">
+              <span id="cardNumber" class="card-number">#</span>
+              <h2 id="cardName">準備抽早餐</h2>
+              <p id="cardDescription">切換到卡片介面後，按下按鈕會快速輪播餐點並停在結果。</p>
+            </div>
+            <button id="cardSpinButton" type="button">開始抽</button>
+          </div>
+        </div>
+
+        <article class="result-panel" aria-live="polite">
+          <p class="panel-label">今天吃</p>
+          <h2 id="resultName">還沒決定</h2>
+          <p id="resultDescription">按下開始轉，讓早餐命運幫你做一個小小決定。</p>
+        </article>
+
+        <button class="mobile-menu-toggle ghost-button" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="menuSection">
+          管理菜單
+        </button>
+      </section>
+
+      <section class="menu-section" id="menuSection" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Menu Database</p>
+            <h2 id="menu-title">菜單資料庫</h2>
+          </div>
+          <span id="itemCount" class="item-count">0 項</span>
+        </div>
+
+        <form id="menuForm" class="menu-form">
+          <input id="itemId" type="hidden" />
+          <label>
+            餐點名稱
+            <input id="mealName" name="mealName" type="text" maxlength="30" autocomplete="off" required />
+          </label>
+          <label>
+            所屬系列
+            <select id="mealCategory" name="mealCategory" required></select>
+          </label>
+          <label>
+            內容物
+            <textarea id="mealDescription" name="mealDescription" rows="4" maxlength="160" required></textarea>
+          </label>
+          <div class="form-actions">
+            <button id="saveButton" type="submit">新增餐點</button>
+            <button id="cancelEditButton" class="ghost-button hidden" type="button">取消編輯</button>
+          </div>
+        </form>
+
+        <div id="menuList" class="menu-list" aria-label="早餐菜單清單"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
